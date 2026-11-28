@@ -92,6 +92,23 @@ Cut notes:
 
 ## 2. North porch (Phase 2)
 
+> **2026-11-28: deepened to 16' (drawings updated, quantities below NOT yet).** The front post
+> line is now 16'-0" off the north wall, with a middle row (M1-M4) at 8'-0", so every beam still
+> spans 8'. `post-layout.pdf` and `sap-house-awning.scr` show the new layout. The quantities in
+> this section and the North column of the cut bill are still for the 8' porch. Rough deltas:
+> 9 stone piers/caps/footings instead of 5, 11 post bases instead of 7, eave and break beams
+> about 17' long instead of 9' (splice over the M posts or use 18' stock), about double the
+> roofing, decking, rafters and ties, and about 404 sq ft of pavers (25'-3" x 16').
+>
+> **2026-11-28 rev 2: north extension is now an insulated room + open woodshed (permit-set.pdf).**
+> Not yet in the quantities below: 2x6 stud walls (about 62 LF incl. the wall against the sap house),
+> 1/2" ply inside and out, R-20 batts, R-49 closed-cell foam over the room (about 330 sf of roof),
+> 1/2" gypsum ceiling, a 4" frost-protected slab (about 330 sf, roughly 5-6 yd³ ready-mix plus 2" XPS
+> under and at the edges), (2) 1-3/4" x 11-7/8" x 16' LVL in place of post M3, F3 concrete piers at
+> M2/M4/N2/N3/N4/N7 instead of stone piers (stone piers only at N1/M1/N5), 2 doors (D1 exterior,
+> D2 glass), 5 windows 3'x3', wood stove + Class A chimney (about 6' through the roof), no pavers or
+> barn doors on the north side; the woodshed gets compacted gravel.
+
 9' deep under roof (8' to the front post line + 12" gable overhang), 25'-3½" between eave posts. Framing is in the cut bill above.
 
 ### Roofing (≈284 sq ft)

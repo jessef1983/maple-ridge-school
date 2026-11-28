@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sap House Expansion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --dark: #2B1E16; --cream: #F7F2E8; --sand: #EDE4D3; --amber: #B8661A; --amber-light: #E9B872;
+  --body: #5A4A3C; --muted: #8A7A69;
+}
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #3a3029; }
+body { font-family: 'Nunito Sans', Arial, sans-serif; color: var(--dark); }
+section { width: 1920px; height: 1080px; padding: 128px; background: #FFFFFF; position: relative;
+  overflow: hidden; margin: 0 auto 24px; page-break-after: always; break-after: page; }
+@media print { html, body { background: none; } section { margin: 0; } }
+@media screen and (max-width: 1960px) { body { zoom: 0.5; } }
+section.sand { background: #FFFFFF; }
+section.dark { background: #FFFFFF; color: var(--dark); }
+h1, h2, h3 { font-family: 'Domine', Georgia, serif; font-weight: 700; color: var(--dark); margin: 0; }
+
+h1 { font-size: 96px; line-height: 1.08; }
+h2 { font-size: 64px; line-height: 1.12; }
+h3 { font-size: 40px; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.4; color: var(--body); margin: 0; }
+
+.eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--amber); margin-bottom: 20px; }
+
+.lede { font-size: 40px; line-height: 1.35; margin-top: 32px; }
+.pageno { position: absolute; right: 128px; bottom: 56px; font-size: 24px; color: var(--muted); }
+
+.cover-row { display: flex; gap: 72px; align-items: center; height: 824px; }
+.cover-text { flex: 1; }
+.cover-img { width: 780px; height: 560px; object-fit: contain; }
+.meta { font-size: 28px; margin-top: 48px; }
+
+.cards { display: flex; gap: 40px; margin-top: 72px; }
+.card { flex: 1; background: #FFFFFF; border: 2px solid #D9CBB4; border-radius: 20px; padding: 48px 44px; }
+
+.card .dot { width: 56px; height: 56px; border-radius: 50%; background: var(--amber); color: var(--cream);
+  font-family: 'Domine', Georgia, serif; font-weight: 700; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.card h3 { margin-top: 28px; margin-bottom: 16px; }
+.card p { font-size: 30px; }
+
+.split { display: flex; gap: 96px; align-items: flex-start; }
+.split-text { flex: 1; }
+.legend { margin-top: 56px; display: flex; flex-direction: column; gap: 26px; }
+.key { display: flex; gap: 24px; align-items: flex-start; }
+.key .sw { width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; margin-top: 2px; }
+.key p { font-size: 30px; }
+.key b { color: var(--dark); }
+.sw-new { background: #FBE3C4; border: 2px solid #4A4038; }
+.sw-east { background: #FFF6E0; border: 2px solid #4A4038; }
+.sw-shed { background: #EFEBE4; border: 2px solid #4A4038; }
+.sw-wood { background: #F3E1BE; border: 2px solid #4A4038; }
+.sw-old { background: #F2F2F2; border: 3px solid #2B1E16; }
+.sw-future { background: var(--cream); border: 3px dashed var(--muted); }
+
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; margin-top: 64px; }
+.features.one { grid-template-columns: 1fr; gap: 40px; }
+.feature { display: flex; gap: 24px; align-items: flex-start; }
+.feature .tick { width: 40px; height: 40px; border-radius: 50%; background: var(--amber); flex-shrink: 0; margin-top: 4px;
+  display: flex; align-items: center; justify-content: center; }
+.feature .tick svg { width: 24px; height: 24px; }
+.feature p { font-size: 32px; }
+.feature b { color: var(--dark); }
+.note { margin-top: 56px; font-size: 28px; color: var(--muted); }
+
+.pics { display: flex; gap: 56px; margin-top: 48px; align-items: flex-start; }
+.pic-main { width: 860px; height: 600px; object-fit: contain; }
+.pic-side { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+.pic-small { width: 100%; height: 230px; object-fit: contain; }
+.caption { font-size: 26px; color: var(--body); margin-top: 10px; }
+
+.phases { display: flex; gap: 40px; margin-top: 72px; }
+.phase { flex: 1; border-top: 8px solid var(--amber); padding-top: 32px; }
+.phase.later { border-top: 8px dashed var(--muted); }
+.phase .tag { font-size: 26px; font-weight: 700; color: var(--amber); letter-spacing: 2px; }
+.phase.later .tag { color: var(--muted); }
+.phase h3 { margin: 14px 0 18px; }
+.phase p { font-size: 30px; }
+
+.asks { display: flex; flex-direction: column; gap: 40px; margin-top: 64px; }
+.ask { display: flex; gap: 36px; align-items: flex-start; }
+.ask .num { font-family: 'Domine', Georgia, serif; font-size: 56px; font-weight: 700; color: var(--amber-light); width: 64px; flex-shrink: 0; line-height: 1.05; }
+.ask p { font-size: 36px; color: #E8DCC8; }
+.ask b { color: var(--cream); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="dark">
+  <div class="cover-row">
+    <div class="cover-text">
+      <p class="eyebrow">MAPLE RIDGE SCHOOL · SUGARHOUSE</p>
+      <h1>Growing the sap house</h1>
+      <p class="lede">More room to boil, a warm mouse-proof room, and a place for the firewood and the Gravely.</p>
+      <p class="meta">Proposal for the school team</p>
+    </div>
+    <img class="cover-img" src="north.png" alt="Drawing of the sap house from the north, with the new room in front, a stove chimney, and the Gravely awning on the right">
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sand">
+  <p class="eyebrow">WHY</p>
+  <h2>The sap house has outgrown its space</h2>
+  <div class="cards">
+    <div class="card"><div class="dot">1</div><h3>Nowhere safe to store things</h3>
+      <p>Supplies and equipment have no dry, mouse-proof place to stay between seasons.</p></div>
+    <div class="card"><div class="dot">2</div><h3>No warm spot</h3>
+      <p>On long boiling days there’s nowhere to warm up while keeping an eye on the evaporator.</p></div>
+    <div class="card"><div class="dot">3</div><h3>Everything shares one room</h3>
+      <p>Boiling, bottling, firewood and the Gravely all compete for the same small building.</p></div>
+  </div>
+  <p class="pageno">2</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="split">
+    <div class="split-text">
+      <p class="eyebrow">THE PLAN</p>
+      <h2>What we’d add</h2>
+      <div class="legend">
+        <div class="key"><div class="sw sw-old"></div><p><b>Existing sap house.</b> The evaporator room stays as it is.</p></div>
+        <div class="key"><div class="sw sw-east"></div><p><b>East side, center.</b> More room for boiling.</p></div>
+        <div class="key"><div class="sw sw-wood"></div><p><b>East side, north end.</b> Firewood storage.</p></div>
+        <div class="key"><div class="sw sw-new"></div><p><b>North room.</b> A warm, insulated room with a small wood stove.</p></div>
+        <div class="key"><div class="sw sw-shed"></div><p><b>Gravely awning.</b> A roof to keep the Gravely out of the weather.</p></div>
+        <div class="key"><div class="sw sw-future"></div><p><b>Someday:</b> extend that awning down the west side to match the east.</p></div>
+      </div>
+    </div>
+    <svg width="510" height="824" viewBox="0 0 510.2 824.0" role="img" aria-label="Plan of the sap house and additions: the existing sap house in the middle; along its east side, more boiling room at the center and firewood storage at the north end; the north room across the north end with a wood stove and a glass door into the sap house; the Gravely awning west of the north room; and a dashed outline of a possible later awning down the west side"><rect x="38.1" y="337.9" width="96.8" height="340.8" fill="none" stroke="#8A7A69" stroke-width="2.5" stroke-dasharray="10 7"/><rect x="38.1" y="88.8" width="89.5" height="249.1" fill="#EFEBE4" stroke="#4A4038" stroke-width="2.5"/><rect x="127.6" y="88.8" width="306.5" height="249.1" fill="#FBE3C4" stroke="#4A4038" stroke-width="2.5"/><rect x="337.3" y="337.9" width="96.8" height="153.9" fill="#F3E1BE" stroke="#4A4038" stroke-width="2.5"/><rect x="337.3" y="491.8" width="96.8" height="186.9" fill="#FFF6E0" stroke="#4A4038" stroke-width="2.5"/><rect x="134.8" y="337.9" width="202.4" height="460.7" fill="#F2F2F2" stroke="#2B1E16" stroke-width="4"/><rect x="137.4" y="340.5" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="325.2" y="340.5" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="137.4" y="487.0" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="325.2" y="487.0" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="137.4" y="670.4" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="325.2" y="670.4" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="137.4" y="786.6" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="325.2" y="786.6" width="9.5" height="9.5" fill="#888" stroke="none" stroke-width="0"/><rect x="423.9" y="670.4" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="423.9" y="559.2" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="423.9" y="447.9" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="423.9" y="336.6" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="38.7" y="211.3" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="128.2" y="211.3" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="423.9" y="211.3" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="38.7" y="89.5" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="128.2" y="89.5" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="334.4" y="89.5" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="423.9" y="89.5" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="38.7" y="329.7" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="128.2" y="329.7" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="334.4" y="329.7" width="9.5" height="9.5" fill="#4A4038" stroke="none" stroke-width="0"/><rect x="260.2" y="116.1" width="27.9" height="33.0" fill="#4A4038" stroke="none" stroke-width="0"/><text x="317.3" y="132.6" font-family="Nunito Sans, Arial, sans-serif" font-size="20" font-weight="600" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle">stove</text><line x1="213.2" y1="337.9" x2="258.9" y2="337.9" stroke="#F2F2F2" stroke-width="6"/><line x1="213.2" y1="336.9" x2="258.9" y2="336.9" stroke="#B8661A" stroke-width="3"/><text x="236.1" y="317.6" font-family="Nunito Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#5A4A3C" text-anchor="middle" dominant-baseline="middle">glass door</text><text x="286.8" y="221.2" font-family="Nunito Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle">North room</text><text x="286.8" y="256.7" font-family="Nunito Sans, Arial, sans-serif" font-size="20" font-weight="400" fill="#5A4A3C" text-anchor="middle" dominant-baseline="middle">about 16' × 20'</text><text x="236.1" y="568.3" font-family="Nunito Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle">Sap house</text><text x="236.1" y="603.8" font-family="Nunito Sans, Arial, sans-serif" font-size="20" font-weight="400" fill="#5A4A3C" text-anchor="middle" dominant-baseline="middle">evaporator</text><text x="385.7" y="585.2" font-family="Nunito Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 385.7 585.2)">Boiling</text><text x="385.7" y="414.9" font-family="Nunito Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 385.7 414.9)">Firewood</text><text x="82.8" y="216.1" font-family="Nunito Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B1E16" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 82.8 216.1)">Gravely</text><text x="82.8" y="508.3" font-family="Nunito Sans, Arial, sans-serif" font-size="20" font-weight="400" fill="#8A7A69" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 82.8 508.3)">someday</text><polygon points="474.7,22.8 462.7,56.8 474.7,48.8 486.7,56.8" fill="#2B1E16"/><text x="474.7" y="80.8" font-family="Nunito Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#2B1E16" text-anchor="middle">N</text></svg>
+  </div>
+  <p class="pageno">3</p>
+</section>
+
+<!-- 4 -->
+<section class="sand">
+  <p class="eyebrow">THE NORTH ROOM</p>
+  <h2>Warm, dry and mouse-proof</h2>
+  <div class="features">
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>About 16' × 20'</b></p></div>
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>Insulated</b>, with a small wood stove</p></div>
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>A glass door</b> into the sap house, so you can watch the evaporator from the warm room</p></div>
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>Sealed against mice</b>, so supplies can stay there year-round</p></div>
+  </div>
+  <p class="note">For storage, bottling, and a warm place to wait out a long boil.</p>
+  <p class="pageno">4</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <p class="eyebrow">HOW IT WOULD LOOK</p>
+  <h2>Same style as the sap house today</h2>
+  <div class="pics">
+    <div><img class="pic-main" src="north.png" alt="North side: the new room with two windows and a stove chimney, the existing sap house and cupola behind, the Gravely awning on the right">
+      <p class="caption">From the north: the new room in front, the sap house and cupola behind</p></div>
+    <div class="pic-side">
+      <div><img class="pic-small" src="west.png" alt="West side: the Gravely awning in front of the new room's door and window, the existing sap house to the right">
+        <p class="caption">From the west: the Gravely awning and the room’s door</p></div>
+      <div><img class="pic-small" src="east.png" alt="East side: the east extension and the north room as one long wall with windows, the sap house roof above">
+        <p class="caption">From the east: the east extension and the north room</p></div>
+    </div>
+  </div>
+  <p class="pageno">5</p>
+</section>
+
+<!-- 6 -->
+<section class="cream">
+  <p class="eyebrow">MORE ROOM</p>
+  <h2>Room to boil, and a place for everything</h2>
+  <div class="cards">
+    <div class="card"><div class="dot">1</div><h3>More room to boil</h3>
+      <p>The east side opens up along the center bay, giving more working space around the evaporator.</p></div>
+    <div class="card"><div class="dot">2</div><h3>Firewood storage</h3>
+      <p>The north end of the east side holds the firewood, dry and close at hand.</p></div>
+    <div class="card"><div class="dot">3</div><h3>Gravely awning</h3>
+      <p>A simple roof on the west side of the north room keeps the Gravely out of the weather.</p></div>
+  </div>
+  <p class="pageno">6</p>
+</section>
+
+<!-- 7 -->
+<section class="sand">
+  <p class="eyebrow">TIMELINE</p>
+  <h2>Built in steps</h2>
+  <div class="phases">
+    <div class="phase"><p class="tag">PHASE 1</p><h3>East side</h3>
+      <p>More boiling room and the firewood bay.</p></div>
+    <div class="phase"><p class="tag">PHASE 2</p><h3>North room and Gravely awning</h3>
+      <p>Once the engineer signs off and the town issues the permit.</p></div>
+    <div class="phase later"><p class="tag">LATER, MAYBE</p><h3>West side</h3>
+      <p>Extend the awning down the west side so the building matches. Not part of this request.</p></div>
+  </div>
+  <p class="pageno">7</p>
+</section>
+
+<!-- 8 -->
+<section>
+  <p class="eyebrow">DONE RIGHT</p>
+  <h2>Safe, approved and built to code</h2>
+  <div class="features one">
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>A licensed engineer</b> reviews and stamps the drawings</p></div>
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>A building permit</b> from the Town of Esopus</p></div>
+    <div class="feature"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F2E8" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></div>
+      <p><b>A certified wood stove</b> with smoke and carbon monoxide alarms</p></div>
+  </div>
+  <p class="pageno">8</p>
+</section>
+
+<!-- 9 -->
+<section class="dark">
+  <div class="cover-row">
+    <div class="cover-text">
+      <p class="eyebrow">THANK YOU</p>
+      <h1>Questions?</h1>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
