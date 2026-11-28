@@ -26,25 +26,31 @@ mx = lambda x: 2 * CX - x                       # generator's plan is drawn west
 WX, BWX, BEX, EX = (mx(x) for x in g["front_posts_x"])  # real x, east..west
 WX, BWX, BEX, EX = sorted((WX, BWX, BEX, EX))           # west -> east
 PY = g["PY"]
+MY = g["MID_YS"][0]                             # middle post row (8' off)
+assert len(g["MID_YS"]) == 1
 ay = g["west_posts_y"][:4]                      # awning post y, south -> north
 BACK_Y = N_FACE + POST / 2
 assert abs(E_FACE + g["DEPTH"] - EX) < 0.01    # east post line, 6' off the east face
 
 # mark, x, y, phase, footing
-TUBE = "12\" tube, ~3' deep, belled base"
-PIERF = "20\" stone pier on 30\"x30\" footing"
+TUBE = f"12\" tube, base at {g['FOOTING_DEPTH']}\" min (frost), belled"
+PIERF = f"F2: 20\" stone pier on 30\"x30\" footing at {g['FOOTING_DEPTH']}\" (woodshed)"
+CONC = f"F3: 16\" concrete pier to slab on 30\"x30\" footing at {g['FOOTING_DEPTH']}\" (room)"
 posts = [
     ("A1", EX, ay[0], 1, TUBE),
     ("A2", EX, ay[1], 1, TUBE),
     ("A3", EX, ay[2], 1, TUBE),
     ("A4", EX, ay[3], 1, TUBE + " (carries porch later - engineer)"),
+    ("M1", WX, MY, 2, PIERF),
+    ("M2", BWX, MY, 2, CONC),
+    ("M4", EX, MY, 2, CONC),
     ("N1", WX, PY, 2, PIERF),
-    ("N2", BWX, PY, 2, PIERF),
-    ("N3", BEX, PY, 2, PIERF),
-    ("N4", EX, PY, 2, PIERF),
+    ("N2", BWX, PY, 2, CONC),
+    ("N3", BEX, PY, 2, CONC + " - LVL end"),
+    ("N4", EX, PY, 2, CONC),
     ("N5", WX, BACK_Y, 2, PIERF),
     ("N6", BWX, BACK_Y, 2, TUBE),
-    ("N7", BEX, BACK_Y, 2, TUBE),
+    ("N7", BEX, BACK_Y, 2, CONC + " - LVL end"),
 ]
 CORNERS = {"NW": (W_FACE, N_FACE), "NE": (E_FACE, N_FACE),
            "SE": (E_FACE, S_FACE), "SW": (W_FACE, S_FACE)}
@@ -81,8 +87,8 @@ def refs(mark, y):
 
 
 # ===== Page 1: plan (SVG, drawing inches, scale 1:SCALE) ===================
-SCALE = 64                                       # 3/16" = 1'-0"
-x0, x1 = W_FACE - g["DEPTH"] - 60, E_FACE + g["DEPTH"] + 80
+SCALE = 96                                       # 1/8" = 1'-0"
+x0, x1 = W_FACE - g["DEPTH"] - 80, E_FACE + g["DEPTH"] + 80
 y0, y1 = S_FACE - 40, PY + 60
 W_IN, H_IN = (x1 - x0) / SCALE, (y1 - y0) / SCALE
 sv = []
@@ -130,7 +136,8 @@ sv.append('<polyline class="roof" points="%s"/>' % " ".join(
 rect(E_FACE, S_WALL, EX + POST / 2 + 1, N_FACE, "encl")
 tx((E_FACE + EX) / 2, (S_WALL + N_FACE) / 2, "EAST AWNING", "lbl", rot=-90)
 tx((E_FACE + EX) / 2 + 12, (S_WALL + N_FACE) / 2, "PHASE 1 - ENCLOSED", "sm", rot=-90)
-tx(CX, N_FACE + 52, "NORTH PORCH - PHASE 2", "lbl")
+tx(CX, (MY + PY) / 2 + 4, "NORTH ROOM + WOODSHED - PHASE 2", "lbl")
+tx(CX, (MY + PY) / 2 - 6, f"{ftin(PY - N_FACE)} deep, two {ftin(MY - N_FACE)} bays", "sm")
 
 # footings + posts
 for m, x, y, ph, f in posts:
@@ -161,9 +168,11 @@ dim((BWX, PY), (BEX, PY), PY + 22, True)
 dim((BEX, PY), (EX, PY), PY + 22, True)
 dim((WX, PY), (W_FACE, N_FACE), PY + 40, True)
 dim((E_FACE, N_FACE), (EX, PY), PY + 40, True)
-dim((WX, N_FACE), (WX, PY), WX - 30, False)
-ln((W_FACE, N_FACE), (WX - 36, N_FACE), "ext")
-tx(CX, BACK_Y + 8, f'N5, N6, N7 centers {ftin(BACK_Y - N_FACE)} N of north face (tight to siding)', "sm")
+dim((WX, N_FACE), (WX, MY), WX - 30, False)
+dim((WX, MY), (WX, PY), WX - 30, False)
+dim((WX, N_FACE), (WX, PY), WX - 52, False)
+ln((W_FACE, N_FACE), (WX - 58, N_FACE), "ext")
+tx(CX, BACK_Y + 24, f'N5, N6, N7 centers {ftin(BACK_Y - N_FACE)} N of north face (tight to siding)', "sm")
 
 # north arrow + scale
 na = (x0 + 20, y1 - 30)
@@ -182,6 +191,7 @@ for m, x, y, ph, f in posts:
     rows.append(f"<tr><td class='m'>{m}</td><td>{ph}</td><td>{escape(ex)}</td><td>{escape(ey)}</td>"
                 f"<td>{r1} {ftin(d1)}</td><td>{r2} {ftin(d2)}</td><td>{escape(f)}</td></tr>")
 diag = ftin(hypot(EX - W_FACE, PY - N_FACE))
+mdiag = ftin(hypot(EX - W_FACE, MY - N_FACE))
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Sap House Post Layout</title>
 <style>
 @page {{ size: letter portrait; margin: 0.4in; }}
@@ -198,9 +208,9 @@ svg text {{ font-family: Arial, Helvetica, sans-serif; }}
 .pier {{ fill: #ddd; stroke: #000; stroke-width: 0.6; }}
 .cl {{ stroke: #c00; stroke-width: 0.4; }}
 .ext {{ stroke: #555; stroke-width: 0.35; }} .dim {{ stroke: #000; stroke-width: 0.5; }} .tick {{ stroke: #000; stroke-width: 0.7; }}
-.ref {{ fill: #c00; font-size: 6.5px; font-weight: bold; }}
-.t, .d {{ font-size: 6px; }} .sm {{ font-size: 5.5px; fill: #444; }} .lbl {{ font-size: 7.5px; font-weight: bold; }}
-.mark {{ font-size: 9px; font-weight: bold; }} .na {{ fill: #000; }}
+.ref {{ fill: #c00; font-size: 9.1px; font-weight: bold; }}
+.t, .d {{ font-size: 8.4px; }} .sm {{ font-size: 7.7px; fill: #444; }} .lbl {{ font-size: 10.5px; font-weight: bold; }}
+.mark {{ font-size: 12.6px; font-weight: bold; }} .na {{ fill: #000; }}
 .legend {{ font-size: 8.5pt; margin-top: 4pt; }} .sw {{ display: inline-block; width: 9pt; height: 9pt; vertical-align: -1pt; margin: 0 3pt 0 10pt; border: 0.5pt solid #000; }}
 table {{ border-collapse: collapse; font-size: 9pt; width: 100%; margin-top: 6pt; }}
 th, td {{ border: 0.5pt solid #000; padding: 3pt 4pt; text-align: left; vertical-align: top; }}
@@ -209,7 +219,7 @@ ul {{ font-size: 9pt; padding-left: 14pt; }} li {{ margin-bottom: 3pt; }}
 </style></head><body>
 <div class="page">
 <h1>Sap House Extension - Post Layout</h1>
-<div class="sub">Post / footing centers. Scale 3/16" = 1'-0" (1:{SCALE}). All dimensions to post centers from the
+<div class="sub">Post / footing centers. Scale 1/8" = 1'-0" (1:{SCALE}). All dimensions to post centers from the
 outside face of the existing siding. Generated from make_awning_scr.py; see page 2 for stake-out distances.</div>
 {svg}
 <div class="legend"><span class="sw" style="background:#d35400"></span>Phase 1 post (6x6)
@@ -231,11 +241,12 @@ trusting one corner: the building was measured with magicplan plus field correct
 <li><b>East awning line:</b> string a line {ftin(EX - E_FACE)} off the east face, parallel to it. A1-A4 sit on it at
 {ftin(ay[1] - ay[0])} centers. A1 lines up with the existing post row at the south edge of the center bay.
 A4's outside face is flush with the north wall line.</li>
-<li><b>Porch front line:</b> {ftin(PY - N_FACE)} off the north face. Check: NW corner to N4 and NE corner to N1 should
-both read {diag}.</li>
+<li><b>North room lines:</b> middle row M1, M2, M4 (no M3 - LVL above) {ftin(MY - N_FACE)} off the north face, front row N1-N4 {ftin(PY - N_FACE)} off,
+both parallel to it and on the same four east-west centers, so each N post sits straight out from its M post.
+Check: NW corner to N4 and NE corner to N1 should both read {diag}; NW to M4 and NE to M1 should both read {mdiag}.</li>
 <li><b>N6 / N7</b> sit tight to the north siding, centered {ftin(W_FACE - BWX)} outside each wall line (under the
 purlins). Freestanding on their own footing, lagged to the corner frame for lateral tie only.</li>
-<li><b>Tubes:</b> hole about 3' deep, tube hung a few inches off the bottom so the concrete flows out into a
+<li><b>Tubes:</b> hole to {g['FOOTING_DEPTH']}" min below grade (frost line - Kingston table lists 48"; confirm with Esopus before pouring), tube hung a few inches off the bottom so the concrete flows out into a
 20-24" base; brace the tube at grade (engineer, 2026-11-04). <b>Piers:</b> pier footings are still pending the
 engineer - stake the centers now, size later.</li>
 <li>The trench drain (12" x 43", hydrant to arch) and the French drain along the east drip line are dug with the
