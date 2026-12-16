@@ -24,10 +24,10 @@ Phases: **East** = east awning, enclosed (Phase 1). **North** = north porch (Pha
 | P2 | Porch skirt posts on piers (2 front, 1 west back) | 6x6 | — | 3 × 67 7/16" (64 7/16" + 3" trim) | 16.9 | 2 @ 12' (each = 74⅜" + 67 7/16"), 1 @ 6' |
 | P3 | Porch break posts on piers, front | 6x6 | — | 2 × 74⅜" (71⅜" + 3" trim) | 12.4 | (nested with P2) |
 | P4 | Porch break posts, back at north wall | 6x6 | — | 2 × 101⅜" | 16.9 | 2 @ 10' |
-| B1 | Eave beam plies (let in 2") | 2x10 | 1 × 184 1/16", 1 × 178 1/16", 1 × 96 7/16", 1 × 90 7/16" | 4 × 108" | 81.8 | East: 3 @ 16' (184 1/16; 178 1/16; 96 7/16 + 90 7/16). North: 2 @ 20' (108 + 108 + one 22½" block each) |
+| B1 | Eave beam plies (let in 2") | 2x10 | Inside ply: 184 1/16" + 186 7/16" (runs long to M). Outside ply: 96 7/16" + 175¼" (ends at A4 center) | East line, outside ply A4 → M: 1 × 98¾". Rest of the 16' porch beams not yet re-quantified (see §2) | 61.7 (East line only) | 3 @ 16' (184 1/16; 186 7/16; 175¼), 1 @ 18' (96 7/16 + 98¾) |
 | R1 | Awning rafters, 3:12 | 2x10 | 12 × 112⅝" | — | 112.6 | 12 @ 10' |
 | R2 | Porch rafters, 3:12 continuous eave to ridge | 2x10 | — | 12 × 184¼" | 184.3 | 12 @ 16' |
-| BK | Blocking between rafters | 2x10 | 22 × 22½" | 16 × 22½" | **38 pcs = 71¼ LF** | 2 from the B1 20' sticks + 9 @ 8' (4 per stick) |
+| BK | Blocking between rafters | 2x10 | 22 × 22½" | 16 × 22½" | **38 pcs = 71¼ LF** | 10 @ 8' (4 per stick, 2 spare) |
 | B2 | Purlin plies, at the wall lines (by engineer) | 2x12 | — | 4 × 108" | 36.0 | 2 @ 20' (2 each) + see RB |
 | RB | Ridge board | 2x12 | — | 1 × 108" | 9.0 | 1 @ 10' |
 | K1 | Kickboard, long wall (2 plies, let in) | 2x10 PT ground contact | 2 × 178 1/16", 2 × 90 7/16" | — | 44.8 | 3 @ 16' (178 1/16; 178 1/16; 90 7/16 + 90 7/16) |
@@ -47,7 +47,11 @@ Cut notes:
 - **P4:** freestanding on its own footing; set tight to the siding and lag through to the existing corner frame for lateral tie only.
 - **R1:** birdsmouth at the existing beam (7½" seat, 1⅞" heel) and at the eave beam (3" seat, ¾" heel); 2' tail.
 - **R2:** one piece from the ridge to the tail at 3:12: plumb cut at the ridge, birdsmouth on the purlin and on the eave beam, 2' tail. Each one sits on the awning's 24" grid, plus a pair tight to the north wall and a fly pair at the front edge.
-- **B1/K1:** splices land over posts 2 and 3, staggered between plies.
+- **B1 (2026-12-15/16):** joints only at post centers, staggered between plies.
+  - **Inside ply:** joint at A3. The second piece runs long through A4 to the center of the east middle-row post M (8'-0" off the north wall), so it becomes the inside ply of the porch's east beam for that bay.
+  - **Outside ply:** joint at A2, and it ends at A4's center. The porch outside ply (98¾") picks up there and runs to M.
+  - 186 7/16" = A3 → A4 (87 11/16") + A4 → M (98¾"). An earlier 198 7/16" (12-15 notes) was figured on the old 8' porch with its 12" overhang; on the 16' porch it would end mid-span past M.
+- **K1:** splices land over posts 2 and 3, staggered between plies.
 - **D1:** end joints over rafters; best face down (it's the ceiling).
 
 ---
