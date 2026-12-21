@@ -4,13 +4,21 @@
 writes, via scr2svg.py), so the permit set, the ARES drawing, the post layout and the BOM all
 share one geometry. Also renders load-check.md (from load_check.py) as a calc appendix.
 
-Output: permit-set.html -> permit-set.pdf (headless Chrome, see bottom of file).
+Output: permit-set.html -> permit-set.pdf.
 PRELIMINARY: issued for the engineer's review and seal, not for construction.
+
+--simple writes permit-set-simple.html instead: the Town of Esopus online application set (cover,
+floor plan, elevations) with no structural sheets, calcs, engineer notes, seal or signature boxes.
+
+Print to PDF with headless Chrome:
+  chrome --headless=new --no-pdf-header-footer --print-to-pdf=permit-set.pdf permit-set.html
+  chrome --headless=new --no-pdf-header-footer --print-to-pdf=permit-set-simple.pdf permit-set-simple.html
 """
 import contextlib
 import io
 import re
 import runpy
+import sys
 from datetime import date
 from html import escape
 from math import cos, sin, radians
@@ -30,6 +38,7 @@ rb, eb, ex_top, ex_roof, new_top, new_roof, vdepth = (g[k] for k in (
 ftin = ne["ftin"]
 ENTS = scr2svg.parse(HERE / "sap-house-awning.scr")
 TODAY = date.today().isoformat()
+SIMPLE = "--simple" in sys.argv
 
 # ---- derived real-coordinate geometry (east = +x, north = +y) -------------
 mx = lambda x: 2 * CX - x
@@ -231,8 +240,9 @@ def floor_plan():
     v.tx(ws - 9, (N_FACE + PY) / 2, "OPEN SIDES, GRAVEL FLOOR, UNDER ROOF", 6, "middle", rot=-90)
     v.tx(ws + 3, (S_WALL + N_FACE) / 2, "FUTURE WEST AWNING (PHASE 3)", 7, "middle", rot=-90)
     v.tx(ws - 9, (S_WALL + N_FACE) / 2, "NOT PART OF THIS PERMIT", 6, "middle", rot=-90)
-    v.tx(BEXr + 10, MY - 14, "NO POST (LVL ABOVE)", 5.5, cls="d")
-    v.ln((BEXr - 6, MY - 6), (BEXr + 6, MY + 6), "xmark"); v.ln((BEXr - 6, MY + 6), (BEXr + 6, MY - 6), "xmark")
+    if not SIMPLE:
+        v.tx(BEXr + 10, MY - 14, "NO POST (LVL ABOVE)", 5.5, cls="d")
+        v.ln((BEXr - 6, MY - 6), (BEXr + 6, MY + 6), "xmark"); v.ln((BEXr - 6, MY + 6), (BEXr + 6, MY - 6), "xmark")
     # dimensions
     v.dim((WS_OUT, NW_OUT), (RW_OUT, NW_OUT), NW_OUT + 28, True)
     v.dim((RW_OUT, NW_OUT), (EW_OUT, NW_OUT), NW_OUT + 28, True)
@@ -250,14 +260,20 @@ def floor_plan():
             v.circ((x, y), 9, "bubble"); v.tx(x, y - 3, tag, 8, "middle", bold=True)
             v.poly([(x - 6, y + look * 9), (x + 6, y + look * 9), (x, y + look * 19)], "na")
         v.tx(xb + 14, y - 3, sheet_no, 6, cls="d")
-    cut(E_FACE - 40, EW_OUT + 30, (g["west_posts_y"][1] + g["west_posts_y"][2]) / 2, "A", 1, "A-301")
-    cut(WS_OUT - 70, EW_OUT + 30, PY - 16, "B", -1, "A-302")
+    if not SIMPLE:
+        cut(E_FACE - 40, EW_OUT + 30, (g["west_posts_y"][1] + g["west_posts_y"][2]) / 2, "A", 1, "A-301")
+        cut(WS_OUT - 70, EW_OUT + 30, PY - 16, "B", -1, "A-302")
     v.north(x0 + 30, y1 - 60, 22)
     notes = ["EXISTING OPENINGS NOT SHOWN, EXCEPT: EXISTING 53\" NORTH WINDOW REMOVED, NEW DOOR D2 IN ITS PLACE.",
              "NORTH ROOM WALLS: 2x6 @ 16\" O.C., R-20, 1/2\" PLY LINER, 1/2\" PLY + BOARD-AND-BATTEN OUTSIDE.",
              "NEW 2x6 STUD WALL INSIDE THE ROOM AGAINST THE EXISTING SAP HOUSE NORTH WALL AND EAST ROOM END WALL.",
              "MOUSE-PROOFING: SILL GASKET, SOLID BLOCKING IN EVERY RAFTER BAY ABOVE ROOM WALLS, SEAL ALL PENETRATIONS.",
              "DASHED CIRCLE IN THE WOODSHED: EXISTING CATCH BASIN, POSITION UNVERIFIED - LOCATE BEFORE LAYOUT."]
+    if SIMPLE:
+        notes = ["EXISTING OPENINGS NOT SHOWN, EXCEPT: EXISTING 53\" NORTH WINDOW REMOVED, NEW DOOR D2 IN ITS PLACE.",
+                 "NORTH ROOM: 2x6 INSULATED STUD WALLS ON A CONCRETE SLAB, WOOD STOVE WITH CLASS A CHIMNEY.",
+                 "EAST ROOM AND WOODSHED: UNHEATED. WOODSHED HAS OPEN SIDES AND A GRAVEL FLOOR.",
+                 "SQUARES ON THE PLAN ARE 6x6 POSTS. DIMENSIONS TO THE OUTSIDE FACE OF THE EXISTING SIDING."]
     for i, s in enumerate(notes):
         v.tx(x0 + 8, y0 + 50 - i * 11, s, 6.5)
     return v.svg()
@@ -517,8 +533,9 @@ def north_elevation():
     v.box(hc - 5, porch_top(abs(hc)) + ROOF_V - 1, hc + 5, CHIM_TOP, "stack")
     v.poly([(hc - 8, CHIM_TOP), (hc + 8, CHIM_TOP), (hc + 5, CHIM_TOP + 5), (hc - 5, CHIM_TOP + 5)], "stack")
     v.label((hc + 5, CHIM_TOP - 8), (TAIL_U + 12, 178), "CLASS A CHIMNEY, CAP", tail=True)
-    v.label((hE - 10, 60), (TAIL_U + 12, 150), "1x10 B+B OVER 1/2\" PLY, 2x6 WALL", tail=True)
-    v.label((-42 - 18 + 2, WIN_HEAD2 - 4), (TAIL_U + 12, 140), "W1 3'-0\" x 3'-0\" (2)", tail=True)
+    hwin = max(c - CX for w, c, wd, k in OPENS if w == "N" and k == "win")     # the east (left) window
+    v.label((hwin, WIN_HEAD2 - 4), (TAIL_U + 12, 150), "W1 3'-0\" x 3'-0\" (2)", tail=True)
+    v.label((hwin - 30, 50), (TAIL_U + 12, 140), "1x10 B+B OVER 1/2\" PLY, 2x6 WALL", tail=True)
     v.label((-60, porch_top(60) + 1), (-HW - 26, 160), "3:12 ARCH. ASPHALT SHINGLE")
     v.label((-HW + 20, eb(-20) + 30), (-HW - 26, 192), "EXIST. ROOF, TRIM RAKE WHERE NEW ROOF MEETS IT")
     v.label((-EU, 60), (-TAIL_U - 4, 70), "WOODSHED (OPEN), N1")
@@ -663,6 +680,43 @@ firewood and tractor parking.</li>
 S-001 (screening calculation for the engineer's review).</p></div></div>"""
 
 
+def cover_simple():
+    """Cover for the online application: scope, project data, sheet index. No loads or engineer notes."""
+    data = [("Owner / use", "Maple Ridge School - maple sugarhouse (sap house), agricultural / educational use"),
+            ("Location", "Town of Esopus, Ulster County, NY - see property survey submitted with the application"),
+            ("Construction", "One story, wood frame (6x6 posts, 2x6 stud walls, 2x10 rafters), no plumbing"),
+            ("Existing sap house", f"{A_EX:.0f} sf - no change except a new door in place of the north window"),
+            ("East room (Phase 1)", f"{A_EAST:.0f} sf enclosed, unheated, paver floor"),
+            ("North room (Phase 2)", f"{ftin(EW_OUT - RW_OUT)} x {ftin(NW_OUT - N_FACE)} outside ({A_NORTH:.0f} sf inside), "
+                                     "insulated, concrete slab, wood stove"),
+            ("Woodshed (Phase 2)", f"{A_SHED:.0f} sf under roof, open sides, gravel floor"),
+            ("Total enclosed after work", f"{A_TOTAL:.0f} sf"),
+            ("Heights", f"New north room ridge {ftin(PORCH_RIDGE)}; chimney top {ftin(CHIM_TOP)}; "
+                        f"existing ridge {ftin(RIDGE_TOP)} (no change)"),
+            ("Roof", "3:12 pitch, architectural asphalt shingle; existing roof no change"),
+            ("Electrical", "None in this application; any electrical by separate permit")]
+    rows = "".join(f"<tr><td>{a}</td><td>{escape(b)}</td></tr>" for a, b in data)
+    sheets = "".join(f"<tr><td>{n}</td><td>{t}</td></tr>" for n, t in SHEETS)
+    return f"""<div class="cover">
+<div class="col"><h2>Scope of work</h2>
+<p>Additions to the existing maple sugarhouse (sap house):</p>
+<ul><li><b>East room (Phase 1):</b> a 6' deep enclosed, unheated lean-to along the east wall, 3:12 roof tied
+into the existing roof, board-and-batten walls, paver floor.</li>
+<li><b>North room (Phase 2):</b> a {ftin(EW_OUT - RW_OUT)} x {ftin(NW_OUT - N_FACE)} insulated storage and work room on the
+north gable end, under a 3:12 gable roof, with a wood stove for occasional use. Doors to the outside (west) and to
+the sap house (replacing the existing north window); 3'x3' windows north, east and west.</li>
+<li><b>Woodshed (Phase 2):</b> the strip west of the north room stays open under the same roof for firewood and
+tractor parking.</li>
+<li>A matching west awning is a possible future phase and is not part of this application.</li></ul>
+<h2>Project data</h2><table>{rows}</table></div>
+<div class="col"><h2>Sheet index</h2><table>{sheets}</table>
+<h2>Notes</h2><ol>
+<li>Dimensions are to the outside face of the existing siding and to post centers unless noted.</li>
+<li>Wood stove: UL-listed, EPA-certified, installed per its listing, with a listed Class A chimney, smoke alarm
+and CO alarm in the room. No sleeping in the north room.</li>
+<li>Property survey / site location is submitted with the online application.</li></ol></div></div>"""
+
+
 # ===== markdown -> html (enough for load-check.md) ===========================
 def md(text):
     out, in_list, in_table = [], False, False
@@ -698,6 +752,10 @@ def md(text):
 
 
 # ===== assemble ============================================================
+SHEETS_SIMPLE = [("G-001", "Cover, scope, project data"),
+                 ("A-101", "Floor plan, door + window schedules"),
+                 ("A-201", "North elevation"),
+                 ("A-202", "East and west elevations")]
 SHEETS = [("T-001", "Cover, code data, design loads, notes"),
           ("A-101", "Floor plan, door + window schedules"),
           ("S-101", "Foundation plan, footing schedule, slab"),
@@ -712,6 +770,16 @@ TITLE = "SAP HOUSE ADDITIONS - EAST ROOM, NORTH ROOM + WOODSHED"
 
 
 def sheet(num, title, body, scale_note=""):
+    if SIMPLE:
+        return f"""<div class="sheet"><div class="body">{body}</div>
+<div class="tb">
+  <div class="tb-proj"><b>{TITLE}</b><br>Maple Ridge School sugarhouse<br>Town of Esopus, Ulster County, NY</div>
+  <div class="tb-seal"></div>
+  <div class="tb-stat plain">BUILDING PERMIT<br>APPLICATION DRAWINGS</div>
+  <div class="tb-rev">Issued: {TODAY}</div>
+  <div class="tb-title">{escape(title)}<br><span>{escape(scale_note)}</span></div>
+  <div class="tb-num">{num}</div>
+</div></div>"""
     return f"""<div class="sheet"><div class="body">{body}</div>
 <div class="tb">
   <div class="tb-proj"><b>{TITLE}</b><br>Maple Ridge School sugarhouse<br>Site: ______________________<br>
@@ -744,20 +812,30 @@ SCHEDULE = f"""<div class="sched"><h2>Door schedule</h2><table>
 <p class="small">Window sizes are nominal; equal units of the same rough opening may be substituted. No plumbing.
 Electrical (if any) by separate permit.</p></div>"""
 
-calc_html = md((HERE / "load-check.md").read_text(encoding="utf-8"))
 S18 = 'SCALE 1/8" = 1\'-0"'
-sheets = [
+ELEVATIONS = [
+    sheet("A-201", "North elevation",
+          '<div class="row ne">' + view(north_elevation(), "NORTH ELEVATION (LOOKING SOUTH, EAST ON LEFT)", 'SCALE 1/4" = 1\'-0"') +
+          '</div><p class="small">South elevation: no change except the south end wall of the east room'
+          + ("." if SIMPLE else " (see Section A for its profile).") + '</p>',
+          'SCALE 1/4" = 1\'-0"'),
+    sheet("A-202", "East + west elevations", view(side_elevation(True), "EAST ELEVATION", S18) +
+          view(side_elevation(False), "WEST ELEVATION", S18), S18)]
+if SIMPLE:
+    SHEETS = SHEETS_SIMPLE
+    SCHEDULE = SCHEDULE.replace("; new header (engineer)", "; new header")
+    sheets = [sheet("G-001", "Cover sheet", f"<h1>{TITLE}</h1>{cover_simple()}"),
+              sheet("A-101", "Floor plan", '<div class="row top">' + view(floor_plan(), "FLOOR PLAN", S18) + SCHEDULE + "</div>", S18),
+              *ELEVATIONS]
+else:
+  calc_html = md((HERE / "load-check.md").read_text(encoding="utf-8"))
+  sheets = [
     sheet("T-001", "Cover sheet", f"<h1>{TITLE}</h1>{cover()}"),
     sheet("A-101", "Floor plan", '<div class="row top">' + view(floor_plan(), "FLOOR PLAN", S18) + SCHEDULE + "</div>", S18),
     sheet("S-101", "Foundation plan", '<div class="row top">' + view(foundation_plan(), "FOUNDATION / POST PLAN", S18)
           + FOOTING_SCHED + "</div>", S18),
     sheet("S-201", "Roof framing plan", view(framing_plan(), "ROOF FRAMING PLAN", S18), S18),
-    sheet("A-201", "North elevation",
-          '<div class="row ne">' + view(north_elevation(), "NORTH ELEVATION (LOOKING SOUTH, EAST ON LEFT)", 'SCALE 1/4" = 1\'-0"') +
-          '</div><p class="small">South elevation: no change except the south end wall of the east room (see Section A for its profile).</p>',
-          'SCALE 1/4" = 1\'-0"'),
-    sheet("A-202", "East + west elevations", view(side_elevation(True), "EAST ELEVATION", S18) +
-          view(side_elevation(False), "WEST ELEVATION", S18), S18),
+    *ELEVATIONS,
     sheet("A-301", "Section A - east room", view(section("A"), "SECTION A - EAST ROOM", 'SCALE 1/4" = 1\'-0"')),
     sheet("A-302", "Section B - north room", view(section("B"), "SECTION B - NORTH ROOM + WOODSHED, LOOKING SOUTH", 'SCALE 3/16" = 1\'-0"')),
     sheet("S-501", "Details",
@@ -767,7 +845,7 @@ sheets = [
           '<div class="row top">' + view(wall_section(), "4", 'SCALE 3/8" = 1\'-0"') +
           view(tie_detail(), "5", 'SCALE 3/8" = 1\'-0"') + STOVE_NOTES + "</div>"),
     sheet("S-001", "Screening calculations", f'<div class="calc">{calc_html}</div>'),
-]
+  ]
 
 CSS = """
 @page { size: 17in 11in; margin: 0; }
@@ -779,7 +857,7 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; backgr
 .tb { width: 2.4in; border: 1.5pt solid #000; display: flex; flex-direction: column; font-size: 8pt; }
 .tb > div { border-bottom: 0.75pt solid #000; padding: 6pt; }
 .tb-proj { line-height: 1.5; } .tb-seal { flex: 1; text-align: center; color: #555; font-size: 7pt; }
-.tb-stat { text-align: center; font-weight: bold; color: #b00; font-size: 10pt; }
+.tb-stat { text-align: center; font-weight: bold; color: #b00; font-size: 10pt; } .tb-stat.plain { color: #000; }
 .tb-title { font-size: 12pt; font-weight: bold; } .tb-title span { font-size: 8pt; font-weight: normal; }
 .tb-num { font-size: 30pt; font-weight: bold; text-align: center; border-bottom: none !important; }
 h1 { font-size: 20pt; margin: 0 0 4pt; }
@@ -849,8 +927,8 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 table.calc { border-collapse: collapse; font-size: 7pt; column-span: all; width: 100%; margin: 4pt 0; }
 table.calc td, table.calc th { border: 0.5pt solid #999; padding: 1.5pt 3pt; } table.calc th { background: #eee; }
 """
-html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Sap House Permit Set</title>
+html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Sap House Permit Set{" - Application Drawings" if SIMPLE else ""}</title>
 <style>{CSS}</style></head><body>{''.join(sheets)}</body></html>"""
-out = HERE / "permit-set.html"
+out = HERE / ("permit-set-simple.html" if SIMPLE else "permit-set.html")
 out.write_text(html, encoding="utf-8")
 print(out)
